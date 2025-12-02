@@ -1,19 +1,17 @@
-<br />
-
-![Image](https://github.com/user-attachments/assets/81fa949b-1719-4cc4-860a-189a7fbf0d72)
-
-<p align="center">
-  Twitter clone built with ReactJS, Typescript, Tailwind CSS, and Java Spring boot on the backend.
-</p>
----
-
-## Preview 🎬
-https://github.com/user-attachments/assets/f74ae27d-68cb-41d2-b72c-37ab0fc9cf4b
+<h1 align="center"> Jokerhut's X Clone</h1>
 
 ---
+
+## Overview
+
+This project is a personal project i made to make a website with X's features and functionality.
+
+The project is currently under refactor to remove X's assets (logo, name, etc.) with different ones in order to avoid confusion.
+
+The project is strictly non commercial and is public in the hope that others can take inspiration on how to build a similar social media site.
 
 ## Architecture Overview Guide
-👉 [Architecture Overview & Contributor Guide](https://github.com/jokerhutt/X-Clone-Frontend/wiki/Architecture-Overview-&-Contributor-Guide)
+👉 [Architecture Overview & Contributor Guide](https://github.com/jokerhutt/x-clone/wiki/Architecture-Overview-&-Contributor-Guide)
 
 ## Key Features
 
