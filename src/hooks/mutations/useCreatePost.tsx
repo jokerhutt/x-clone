@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { API_URL } from "../../constants/env.ts";
 import { updateFirstPageFeed } from "./mutationHelpers/updateFirstPageFeed.tsx";
+import { qk } from "../../queries/qk.ts";
 
 export const useCreatePost = (
   currentUserId: number | undefined,
@@ -29,12 +30,12 @@ export const useCreatePost = (
     },
 
     onSuccess: (newPostId, _variables) => {
-      queryClient.invalidateQueries({ queryKey: ["currentUser"] });
+      queryClient.invalidateQueries({ queryKey: qk.currentUser() });
 
       const isReply = !!parentId;
 
       if (isReply) {
-        queryClient.invalidateQueries({ queryKey: ["post", parentId] });
+        queryClient.invalidateQueries({ queryKey: qk.post(parentId) });
 
         updateFirstPageFeed({
           queryClient,

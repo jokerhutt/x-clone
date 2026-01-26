@@ -5,6 +5,7 @@ import { useInfiniteFeed } from "../../hooks/queries/useInfiniteFeed.tsx";
 import { useUnseenNotificationIds } from "../../hooks/mutations/useSeenNotifications.tsx";
 import { useQueryClient } from "@tanstack/react-query";
 import { useCurrentUser } from "../../hooks/auth/useCurrentUser.tsx";
+import { qk } from "../../queries/qk.ts";
 
 function NotificationPage() {
   const { data: currentUser } = useCurrentUser();
@@ -18,7 +19,7 @@ function NotificationPage() {
   const setTempUnreadsAndMarkNotificationsAsSeen = () => {
     if (unseenIds && unseenIds.length > 0) {
       setTempUnread(unseenIds);
-      queryClient.invalidateQueries({ queryKey: ["unseenNotifications"] });
+      queryClient.invalidateQueries({ queryKey: qk.unseenNotifications() });
     }
   };
 

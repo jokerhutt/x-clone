@@ -130,18 +130,6 @@ function MobileMainDrawer({ setDrawerOpen }: MobileMainDrawerProps) {
             <p className={`font-bold md:font-medium`}>Feedback</p>
           </div>
 
-          <DrawerNavigationPair
-            name={"About"}
-            routePath="/about"
-            setDrawerOpen={setDrawerOpen}
-          >
-            <HeroIcon
-              iconName="QuestionMarkCircleIcon"
-              className="h-7 w-7"
-              solid={false}
-            />
-          </DrawerNavigationPair>
-
           <a
             href="https://github.com/jokerhutt"
             target="_blank"

@@ -14,6 +14,8 @@ export type User = {
   retweets: number[];
   profilePictureUrl: string;
   bannerImageUrl: string;
+  pfpKey: string;
+  bannerKey: string;
   pinnedPostId: number | null;
   verified: boolean;
 };

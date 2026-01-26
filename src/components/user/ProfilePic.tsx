@@ -27,8 +27,6 @@ function ProfilePic({
 
   const isTweetPage = location.pathname.startsWith("/tweet/");
 
-  //TODO clean this up with the hover logic
-
   if (showForSample)
     return (
       <img

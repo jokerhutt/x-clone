@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import type { Post } from "../../types/Post.ts";
 import { API_URL } from "../../constants/env.ts";
 import { updateFirstPageFeed } from "./mutationHelpers/updateFirstPageFeed.tsx";
+import { qk } from "../../queries/qk.ts";
 
 export const useBookmarkPost = (
   postId: number,
@@ -34,9 +35,9 @@ export const useBookmarkPost = (
     },
 
     onMutate: async ({ isBookmarked }) => {
-      await queryClient.cancelQueries({ queryKey: ["post", postId] });
+      await queryClient.cancelQueries({ queryKey: qk.post(postId) });
 
-      const previous = queryClient.getQueryData<Post>(["post", postId]);
+      const previous = queryClient.getQueryData<Post>(qk.post(postId));
       if (!previous) return { previous: null };
 
       const newBookmarkedBy = isBookmarked
@@ -48,7 +49,7 @@ export const useBookmarkPost = (
         bookmarkedBy: newBookmarkedBy,
       };
 
-      queryClient.setQueryData(["post", postId], optimisticPost);
+      queryClient.setQueryData(qk.post(postId), optimisticPost);
 
       if (currentUserId) {
         updateFirstPageFeed({
@@ -65,15 +66,15 @@ export const useBookmarkPost = (
 
     onError: (_err, _vars, context) => {
       if (context?.previous) {
-        queryClient.setQueryData(["post", postId], context.previous);
+        queryClient.setQueryData(qk.post(postId), context.previous);
       }
     },
 
     onSuccess: (updatedPost: Post) => {
       // queryClient.setQueryData(["post", postId], updatedPost);
       onUpdate?.(updatedPost);
-      queryClient.invalidateQueries({ queryKey: ["post", postId] });
-      queryClient.invalidateQueries({ queryKey: ["currentUser"] });
+      queryClient.invalidateQueries({ queryKey: qk.post(postId) });
+      queryClient.invalidateQueries({ queryKey: qk.currentUser() });
     },
   });
 };

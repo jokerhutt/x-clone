@@ -3,6 +3,7 @@ export type PostMedia = {
   postId: number;
   fileName: string;
   mimeType: string;
+  storageKey: string;
   url: string;
   createdAt: string;
 };

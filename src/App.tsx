@@ -11,7 +11,6 @@ import NotificationPage from "./components/pages/NotificationPage.tsx";
 import FullTweet from "./components/tweet/FullTweet.tsx";
 import { HeaderContentProvider } from "./context/HeaderContentProvider.tsx";
 import { Toaster, type DefaultToastOptions } from "react-hot-toast";
-import AboutPage from "./components/pages/AboutPage.tsx";
 import ExplorePage from "./components/pages/ExplorePage.tsx";
 import { GoogleOAuthProvider } from "@react-oauth/google";
 import { GOOGLE_CLIENT_ID } from "./constants/env.ts";
@@ -81,7 +80,6 @@ function App() {
                       element={<NotificationPage />}
                     />
 
-                    <Route path="about" element={<AboutPage />} />
                   </Routes>
                   <Toaster
                     position="bottom-center"
